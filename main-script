@@ -1,0 +1,102 @@
+local gui = Instance.new("ScreenGui")
+gui.Name = "furaxGUI"
+gui.Parent = game.CoreGui
+local rolled = 0
+
+local main = Instance.new("Frame")
+main.Size = UDim2.new(0.3, 0, 0.7, 0)
+main.Position = UDim2.new(0.3, 0, 0.1, 0)
+main.BackgroundColor3 = Color3.new(0, 0, 0)
+main.BorderColor3 = Color3.new(0, 0, 0)
+main.BorderSizePixel = 1
+main.Active = true
+main.BackgroundTransparency = 0.2
+main.Draggable = true
+main.Parent = gui
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0.1, 0)
+title.Position = UDim2.new(0, 0, 0, 0)
+title.BackgroundColor3 = Color3.new(0, 0, 0)
+title.BorderColor3 = Color3.new(0, 0, 0)
+title.BorderSizePixel = 1
+title.Text = "Free Instant Rolls"
+title.BackgroundTransparency = 1
+title.TextColor3 = Color3.fromHSV(0/360, 1/1, 1/1)
+title.Font = Enum.Font.GothamBold
+title.TextScaled = true
+title.Parent = main
+
+
+
+local rolld = Instance.new("TextLabel")
+rolld.Size = UDim2.new(1, 0, 0.4, 0)
+rolld.Position = UDim2.new(0, 0, 0.1, 0)
+rolld.BackgroundColor3 = Color3.new(0, 0, 0)
+rolld.BorderColor3 = Color3.new(0, 0, 0)
+rolld.BorderSizePixel = 1
+rolld.Text = rolled
+rolld.BackgroundTransparency = 1
+rolld.TextColor3 = Color3.fromHSV(0/360, 1/1, 1/1)
+rolld.Font = Enum.Font.GothamBold
+rolld.TextScaled = true
+rolld.Parent = main
+
+
+
+local mainC = Instance.new("UICorner")
+mainC.CornerRadius = UDim.new(0, 20)
+mainC.Parent = main
+
+
+local roll = Instance.new("TextButton")
+roll.Size = UDim2.new(0.8, 0, 0.3, 0)
+roll.Position = UDim2.new(0.1, 0, 0.6, 0)
+roll.BackgroundColor3 = Color3.new(0, 0, 0)
+roll.BorderColor3 = Color3.new(0, 0, 0)
+roll.BorderSizePixel = 1
+roll.Text = "+50 Roll"
+roll.BackgroundTransparency = 0 
+roll.TextColor3 = Color3.new(255, 255, 255)
+roll.Font = Enum.Font.GothamBold
+roll.TextScaled = true
+roll.Parent = main
+roll.MouseButton1Click:Connect(function()
+for n = 1, 50 do
+local args = {
+	0.01
+}
+game:GetService("ReplicatedStorage"):WaitForChild("RollEvent"):FireServer(unpack(args))
+rolled = rolled + 1
+rolld.Text = rolled
+wait(0.2)
+end
+end)
+
+local rollC = Instance.new("UICorner")
+rollC.CornerRadius = UDim.new(0, 10)
+rollC.Parent = roll
+
+
+local mainS = Instance.new("UIStroke")
+mainS.Color = Color3.fromHSV(0/360, 1/1, 1/1)
+mainS.Thickness = 3
+mainS.Parent = main
+
+
+local rollS = Instance.new("UIStroke")
+rollS.Color = Color3.fromHSV(0/360, 1/1, 1/1)
+rollS.Thickness = 3
+rollS.Parent = roll
+rollS.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+
+
+while true do
+for n = 1, 360, 6 do
+mainS.Color = Color3.fromHSV(n/360, 1/1, 1/1)
+rollS.Color = Color3.fromHSV(n/360, 1/1, 1/1)
+rolld.TextColor3 = Color3.fromHSV(n/360, 1/1, 1/1)
+title.TextColor3 = Color3.fromHSV(n/360, 1/1, 1/1)
+wait()
+end
+end
